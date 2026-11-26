@@ -1,32 +1,77 @@
 # PathHistory
 
-PathHistory records filesystem locations selected in supported Windows file dialogs, whether you click the button or press Enter. Search them from the main window or press **Ctrl+Alt+P**. When the launcher is opened over a supported dialog, Enter navigates to the chosen folder. The file dialog stays open for you to finish the operation.
+PathHistory helps you get back to files and folders you recently used in Windows. It remembers paths from supported **Open**, **Save As**, and **Select Folder** dialogs. Save a file in a project folder, then jump back to that folder the next time you open a file from another app.
 
-Press **Shift+Win+V** for the recent files and folders, as Win+V does for the clipboard. The list opens at the text cursor, newest first, with the time each path was last used. Enter pastes the path into the window you came from, or navigates when that window is a file dialog. Windows reserves this combination, so PathHistory takes it over with a narrow keyboard hook while it runs. Change or turn off the shortcut in Settings.
+| Shortcut | Default action |
+| --- | --- |
+| **Ctrl+Alt+P** | Search your file and folder history. In a supported file dialog, select a result and press **Enter** to jump to its folder. The dialog stays open for you to finish. |
+| **Shift+Win+V** | Show recent paths, newest first. Press **Enter** to paste the selected path into the previous window or navigate to its folder in a supported file dialog. |
 
-**Timeline** lists every use with its date and time. **Popular & trending** ranks the folders you use most and the folders you use more than usual, over 30 minutes, 4 hours, 24 hours, 7, 30 or 90 days, or 12 months.
+Both shortcuts are configurable. While PathHistory runs, the default **Shift+Win+V** shortcut takes over the Windows action normally assigned to that combination.
 
-## Run
+## Get started
 
-- Run the x64 setup executable in [artifacts](artifacts), or extract the portable ZIP and launch **PathHistory.exe**.
-- The installer is per-user and installs Microsoft Edge WebView2 Evergreen if it is missing. The portable build includes .NET 10 and uses the installed WebView2 Runtime.
-- Use the system tray menu to open the launcher, pause monitoring, change settings, or exit.
-- History is stored in **%LocalAppData%\PathHistory\history.db**. Settings include retention, exclusions and export. JSON and SQLite backups contain the paths in your history. The Diagnostics export omits paths, executable paths and window titles.
+Use Windows 11 x64 with a stable .NET SDK 10 or newer, the .NET 10 Windows Desktop Runtime, Node.js 24 or newer, and Microsoft Edge WebView2 Evergreen Runtime.
 
-## Build and test
+Clone the repository, then build and launch from PowerShell.
 
-Install a stable .NET 10 or newer SDK, the .NET 10 Windows Desktop Runtime, Node.js 24 or newer, and WebView2 Evergreen. Development commands run in PowerShell from the repository root.
+~~~powershell
+git clone https://github.com/mrboppe/PathHistory.git
+cd PathHistory
+.\scripts\Build.ps1
+.\src\PathHistory.Desktop\bin\Debug\net10.0-windows\PathHistory.exe
+~~~
 
-    .\scripts\Build.ps1 -RunTests
-    .\scripts\DialogSmoke.ps1
-    .\scripts\Publish.ps1
+1. Open or save a file in a supported Windows dialog while PathHistory is running.
+2. Open a file dialog in another app and press **Ctrl+Alt+P**.
+3. Search for part of the filename or folder name, choose a result, and press **Enter**.
 
-The interactive smoke test opens dedicated fixture dialogs. Use an unlocked Windows desktop. Run this separately from other UI automation. The inspector can also run on its own.
+Use the system tray menu to open PathHistory, pause monitoring, or quit. In the main window, **Timeline** shows when each path was used. **Popular & trending** shows the folders you use frequently or more often than usual, across time ranges from 30 minutes to 12 months.
 
-    dotnet run --project tools/DialogInspector -- --inspect
-    dotnet run --project tools/DialogInspector -- --show-paths --navigate "C:\Users\Public\Documents"
-    dotnet run --project tools/DialogFixture
+## Compatibility and privacy
 
-**--show-paths** outputs live diagnostic paths and captions. Use it with test data. Release packaging accepts **-MakeNsis** and **-Bootstrapper** for NSIS 3.13 and the signed [Microsoft Evergreen WebView2 Bootstrapper](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section). The portable build needs neither tool at packaging time.
+Tests on Windows 11 x64 cover standard file dialogs, including keyboard confirmation and cancellation. Support varies by app, particularly for custom dialogs. Keyboard confirmation depends on Windows making a matching recent-item entry available. Windows 10 and Windows on Arm still need validation. [Compatibility matrix](docs/COMPATIBILITY_MATRIX.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
-See the [compatibility matrix](docs/COMPATIBILITY_MATRIX.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [architecture](docs/ARCHITECTURE.md) for tested coverage and current constraints.
+By default, history is stored locally in `%LOCALAPPDATA%\PathHistory\history.db`. PathHistory sends no telemetry and does no cloud syncing. Settings let you exclude apps or folders, change retention, or enable private mode. History exports and backups include recorded paths. Diagnostics exports omit paths and window titles. [Security and privacy](docs/SECURITY.md)
+
+## Test and package
+
+Run the .NET and frontend tests from the repository root.
+
+~~~powershell
+.\scripts\Build.ps1 -RunTests
+~~~
+
+Run the interactive dialog smoke tests separately on an unlocked Windows desktop. The test driver opens its own fixture dialogs. [Test plan](docs/TEST_PLAN.md)
+
+~~~powershell
+.\scripts\DialogSmoke.ps1
+~~~
+
+<details>
+<summary>Inspect a dialog manually</summary>
+
+~~~powershell
+dotnet run --project tools/DialogInspector -- --inspect
+dotnet run --project tools/DialogInspector -- --show-paths --navigate "C:\Users\Public\Documents"
+dotnet run --project tools/DialogFixture
+~~~
+
+Use `--show-paths` with test data because it prints live paths and window captions.
+
+</details>
+
+Build a portable Windows x64 ZIP.
+
+~~~powershell
+.\scripts\Publish.ps1
+~~~
+
+The ZIP is written to the local `artifacts/` directory. Extract it and run `PathHistory.exe`. The package includes the .NET runtime and uses the installed WebView2 Runtime.
+
+To also build a per-user installer, supply NSIS 3.13 with `-MakeNsis` and the signed WebView2 bootstrapper with `-Bootstrapper`. If `makensis.exe` is on `PATH`, the script detects it and requires the bootstrapper. The installer installs WebView2 if needed. [Microsoft's WebView2 download page](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section)
+
+## Project documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
