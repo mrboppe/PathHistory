@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PathHistory.Core/PathHistory.Core.csproj" />
+    <Project Path="src/PathHistory.Contracts/PathHistory.Contracts.csproj" />
+    <Project Path="src/PathHistory.Windows/PathHistory.Windows.csproj" />
+    <Project Path="src/PathHistory.Storage/PathHistory.Storage.csproj" />
+    <Project Path="src/PathHistory.Application/PathHistory.Application.csproj" />
+    <Project Path="src/PathHistory.Desktop/PathHistory.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DialogInspector/DialogInspector.csproj" />
+    <Project Path="tools/DialogFixture/DialogFixture.csproj" />
+    <Project Path="tools/DialogSmoke/DialogSmoke.csproj" />
+    <Project Path="tools/HistoryProfile/HistoryProfile.csproj" />
+  </Folder>
+  <Folder Name="/tests/"><Project Path="tests/PathHistory.Tests/PathHistory.Tests.csproj" /></Folder>
+</Solution>

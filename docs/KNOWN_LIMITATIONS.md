@@ -1,0 +1,11 @@
+# Known limitations
+
+- External observation cannot call another process's IFileDialog::GetResult. “Confirmed” is an evidence classification. A Save result does not prove a file was written.
+- Generic coverage depends on the native dialog controls exposing UIA identifiers and an absolute filesystem address or an exact Windows known-folder label. Automatic browser downloads without a dialog remain outside capture. Localized operation names, virtual paths, customized names and Shell extensions can reduce capture coverage. Application-specific location IDs remain outside filesystem history.
+- Enter, double-click and slow application validation produce no button evidence. They are confirmed through the Windows recent-items record. An application that sets FOS_DONTADDTORECENT, or the Windows privacy setting "Show recently opened items" turned off, disables that record. Such acceptances then stay unrecorded. A blocked provider can stall the single UIA worker, although it does not block the main UI.
+- The recent-items record supplies an extension the application appended. Without it, the monitored filename can omit that extension.
+- The history popup shortcut overrides the Windows action reserved for that combination while PathHistory runs. Paste cannot reach elevated windows because of Windows UIPI, and the copied path then stays on the clipboard. The popup opens at the text caret only for applications that use the system caret. Otherwise it opens at the mouse pointer.
+- Trending needs earlier history of at least half the chosen window. The 12-month horizon needs history kept longer than the default 180 days.
+- Network mappings may be unavailable. History remains searchable and network checks happen asynchronously. Availability may be unknown, and an earlier result becomes stale when the filesystem changes.
+- Legacy dialog navigation, Windows 10/ARM64 behavior, multi-monitor DPI, real CAD/Office compatibility and installer replacement scenarios require dedicated tests.
+- The diagnostic view uses a bounded in-memory buffer. When enabled, the local structured logging sink writes only sanitized metadata and rotates after 256 KiB. WebView2 starts on first use. The launcher remains warm briefly after it is hidden.

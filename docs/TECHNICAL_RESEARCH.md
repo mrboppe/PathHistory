@@ -1,0 +1,13 @@
+# Technical research
+
+Windows delivers out-of-context WinEvents to a thread with a message loop. The callback must remain fast. Inspect only candidate windows on a separate MTA thread and attach UI Automation subscriptions to the dialog subtree. [SetWinEventHook](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwineventhook) · [UIA threading](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-threading)
+
+IFileDialog returns a result to its caller after successful Show or during OnFileOk. PathHistory observes externally and cannot obtain that COM instance through an HWND. Observe only publicly accessible controls and treat acceptance as an inference. Save destination and actual write are separate facts. [Common Item Dialog](https://learn.microsoft.com/en-us/windows/win32/shell/common-file-dialog) · [GetResult](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getresult)
+
+WebView2 supports packaged assets through virtual host mapping. Validate the document URL on incoming messages, deny frames and extra windows, and apply a restrictive CSP. [Local content](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/working-with-local-content) · [Security](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security)
+
+Start with a UIA inspector and a separate native fixture. Gate history behind a positive confirmation signal, a resolvable filesystem path, and a compatible window lifecycle. For navigation, target the Shell address editor and never use the filename field as a substitute for folder navigation.
+
+Windows may maintain Recent Items for a common dialog or for an explicit application call. Updates can be suppressed, folders have different handling, and an entry does not prove which dialog accepted the location. The first release leaves Recent Items out of the history pipeline and checks known local destinations after capture. Future correlation should require a recognized dialog candidate. [SHAddToRecentDocs](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shaddtorecentdocs)
+
+Brave opened the native Save As dialog in a browser child process. The filename was relative and the Shell address bar reported the display label **Downloads**. PathHistory 0.1.1 matches exact known-folder labels returned by Windows and resolves them to filesystem paths. The dialog remains the source of confirmation. [SHGetKnownFolderIDList](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderidlist) · [SHGetNameFromIDList](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shgetnamefromidlist)

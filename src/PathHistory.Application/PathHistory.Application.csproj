@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../PathHistory.Core/PathHistory.Core.csproj" />
+    <ProjectReference Include="../PathHistory.Storage/PathHistory.Storage.csproj" />
+    <ProjectReference Include="../PathHistory.Windows/PathHistory.Windows.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+  </ItemGroup>
+</Project>

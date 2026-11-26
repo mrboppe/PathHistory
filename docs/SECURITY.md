@@ -1,0 +1,11 @@
+# Security and privacy
+
+PathHistory runs as the interactive Windows user. It scopes Windows UI Automation to candidate file dialogs and excludes its own process. It collects no keystrokes, clipboard contents, passwords, screenshots or file contents. Automatic clipboard updates require explicit opt-in. An unverified navigation leaves copy commands available.
+
+Windows reserves most Win+letter shortcuts, including the default history popup shortcut Shift+Win+V, so RegisterHotKey refuses them. For such a shortcut only, PathHistory installs a low-level keyboard hook on a dedicated thread. The hook compares each key event with the configured shortcut, swallows only that combination and passes every other key through. It stores, logs and forwards no key data, and it is removed when no reserved shortcut is configured. To stop the Start menu from opening on the Win key release, it injects one unassigned virtual key (0xE8).
+
+When a dialog closes without button evidence, PathHistory reads the per-user Windows file-dialog recent-items list (ComDlg32\OpenSavePidlMRU). It uses an entry only when the list changed while the dialog was open and the entry matches the dialog's own candidate or the newest item in the dialog's folder. Other entries are never stored. The history popup's paste action writes the chosen path to the clipboard. It then sends Ctrl+V to the remembered window only after that window is in the foreground and the modifier keys have been released. It never reads the clipboard.
+
+The packaged UI has a restrictive CSP. WebView2 is limited to the exact virtual document and disallows frames, permissions, new windows, downloads and native host objects. The bridge rejects invalid envelopes, selects specific native handlers and validates locations and command inputs. Shell launches use an existing history ID and Windows Shell APIs. Executable and shortcut types are accessed through their containing folder.
+
+History is ordinary local SQLite data under the user profile with normal Windows ACLs. Exclusions and private mode apply to ongoing observations. Diagnostics exports omit title, executable path, filename and directory. History exports intentionally contain paths and associated event metadata. There is no application telemetry or synchronization. Microsoft services WebView2 independently.
