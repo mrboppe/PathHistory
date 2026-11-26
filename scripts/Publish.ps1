@@ -7,6 +7,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
+$installerScript = Join-Path $repo 'installer/PathHistory.nsi'
+$hasInstaller = Test-Path -LiteralPath $installerScript -PathType Leaf
+if (!$hasInstaller -and ($MakeNsis -or $Bootstrapper)) {
+    throw 'Installer packaging requires a local installer/PathHistory.nsi.'
+}
 & "$PSScriptRoot/Build.ps1" -Configuration Release -SkipInstall:$SkipInstall -RunTests
 Push-Location $repo
 try {
@@ -30,6 +35,7 @@ try {
     $zip = Join-Path $artifacts "PathHistory-$version-$Runtime.zip"
     Compress-Archive -Path "$target/*" -DestinationPath $zip -Force
 
+    if (!$hasInstaller) { return }
     if (!$MakeNsis) {
         $installed = Get-Command makensis.exe -ErrorAction SilentlyContinue
         if ($installed) { $MakeNsis = $installed.Source }
@@ -53,7 +59,7 @@ try {
     $deleteList = Join-Path $artifacts "Uninstall-$Runtime.nsh"
     [IO.File]::WriteAllLines($deleteList, $deleteCommands)
     $installer = Join-Path $artifacts "PathHistory-Setup-$version-$Runtime.exe"
-    & $MakeNsis '/V2' "/DPublishDir=$target" "/DSetupPath=$installer" "/DDeleteList=$deleteList" "/DBootstrapper=$bootstrapperPath" "/DRuntime=$Runtime" "/DVersion=$version" 'installer/PathHistory.nsi'
+    & $MakeNsis '/V2' "/DPublishDir=$target" "/DSetupPath=$installer" "/DDeleteList=$deleteList" "/DBootstrapper=$bootstrapperPath" "/DRuntime=$Runtime" "/DVersion=$version" $installerScript
     if ($LASTEXITCODE) { throw 'Installer compilation failed.' }
     Get-FileHash -Algorithm SHA256 -LiteralPath $installer, $zip | ForEach-Object {
         '{0}  {1}' -f $_.Hash.ToLowerInvariant(), [IO.Path]::GetFileName($_.Path)

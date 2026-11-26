@@ -13,5 +13,4 @@
     <Project Path="tools/DialogSmoke/DialogSmoke.csproj" />
     <Project Path="tools/HistoryProfile/HistoryProfile.csproj" />
   </Folder>
-  <Folder Name="/tests/"><Project Path="tests/PathHistory.Tests/PathHistory.Tests.csproj" /></Folder>
 </Solution>

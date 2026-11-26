@@ -36,7 +36,7 @@ By default, history is stored locally in `%LOCALAPPDATA%\PathHistory\history.db`
 
 ## Test and package
 
-Run the .NET and frontend tests from the repository root.
+Build the app and run the frontend tests from the repository root.
 
 ~~~powershell
 .\scripts\Build.ps1 -RunTests
@@ -68,8 +68,6 @@ Build a portable Windows x64 ZIP.
 ~~~
 
 The ZIP is written to the local `artifacts/` directory. Extract it and run `PathHistory.exe`. The package includes the .NET runtime and uses the installed WebView2 Runtime.
-
-To also build a per-user installer, supply NSIS 3.13 with `-MakeNsis` and the signed WebView2 bootstrapper with `-Bootstrapper`. If `makensis.exe` is on `PATH`, the script detects it and requires the bootstrapper. The installer installs WebView2 if needed. [Microsoft's WebView2 download page](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section)
 
 ## Project documentation
 

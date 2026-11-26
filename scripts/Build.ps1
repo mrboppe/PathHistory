@@ -28,8 +28,11 @@ try {
     try {
         dotnet build PathHistory.slnx -c $Configuration -p:RestoreLockedMode=true
         if ($LASTEXITCODE) { throw 'The Windows solution build failed.' }
-        if ($RunTests) {
-            dotnet test --solution PathHistory.slnx -c $Configuration --no-build
+        $testProject = 'tests/PathHistory.Tests/PathHistory.Tests.csproj'
+        if ($RunTests -and (Test-Path -LiteralPath $testProject -PathType Leaf)) {
+            dotnet build $testProject -c $Configuration -p:RestoreLockedMode=true
+            if ($LASTEXITCODE) { throw 'The .NET test project build failed.' }
+            dotnet test --project $testProject -c $Configuration --no-build
             if ($LASTEXITCODE) { throw 'The .NET tests failed.' }
         }
     } finally { Pop-Location }

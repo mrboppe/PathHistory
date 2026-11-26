@@ -1,6 +1,8 @@
 # Test plan
 
-**.\scripts\Build.ps1 -RunTests** builds checked-in .NET and npm dependencies, type-checks the UI, and runs the xUnit and Vitest suites. They cover Windows path identity, duplicate prevention, event aggregation, retention, Unicode filters, exclusions, confidence, backup/import, availability, settings validation paths, launcher search and keyboard selection, and IPC. They also cover recent-items matching (exact, appended extension, newest-in-folder fallback), shortcut parsing including Win combinations, timeline order and filters, trend horizons from 30 minutes to a year, time formatting and the history popup.
+**.\scripts\Build.ps1 -RunTests** restores locked .NET and npm dependencies, builds the app, and runs Vitest. The frontend tests cover IPC, launcher keyboard selection, the history popup, time formatting and trend horizons.
+
+When the local xUnit project is present under `tests/`, the same command also runs its .NET tests. That suite covers Windows path identity, history storage, filtering, preferences and shortcut parsing, and recent-items matching.
 
 **.\scripts\DialogSmoke.ps1** runs in an unlocked Windows session. The driver starts its own WPF fixture processes and verifies detection, accepted Open/Save/folder paths, cancellation and verified address navigation without confirmation. It uses generated temporary files. **DialogFixture** also exposes legacy, multiselect, invalid name and unreachable network cases for exploratory testing.
 
